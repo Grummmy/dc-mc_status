@@ -93,37 +93,37 @@ function buildWebhookBody(webhook, config, state, extra) {
     }
   }
 
-  if (webhook?.thumbnail?.url) { // add thumbnail and check if its a valid url.
-    body.embeds[0].thumbnail = {}
+  if (webhook.thumbnail) { // add thumbnail and check if its a valid url
     if (validUrl(webhook.thumbnail.url)) {
-      body.embeds[0].thumbnail.url = webhook?.thumbnail.url
+      body.embeds[0].thumbnail = { url: webhook.thumbnail }
     } else {
-      const expanded = expandVars(webhook.thumbnail.url, placeholders)
+      const expanded = expandVars(webhook.thumbnail, placeholders)
       if (validUrl(expanded)) {
-        body.embeds[0].thumbnail.url = expanded
+        body.embeds[0].thumbnail = { url: expanded }
       }
     }
   }
 
   // webhook footer configuration
-  if (webhook?.footer?.text || webhook?.footer?.icon) {
+  if (webhook.footer_text || webhook.footer_icon) {
     // if footer text or icon exists, create add footer object
     body.embeds[0].footer = {}
   }
-  if (webhook.footer.text) { // add text
-    body.embeds[0].footer.text = expandVars(webhook.footer.text, placeholders)
+  if (webhook.footer_text) { // add text
+    body.embeds[0].footer.text = expandVars(webhook.footer_text, placeholders)
   }
-  if (webhook.footer.icon) { // add icon to footer
-    if (validUrl(webhook.footer.icon)) {
-      body.embeds[0].footer.icon = webhook.footer.icon
+  if (webhook.footer_icon) { // add icon to footer
+    if (validUrl(webhook.footer_icon)) {
+      body.embeds[0].footer.icon_url = webhook.footer_icon
     } else {
-      const expanded = expandVars(webhook.footer.icon, placeholders)
+      const expanded = expandVars(webhook.footer_icon, placeholders)
       if (validUrl(expanded)) {
-        body.embeds[0].footer.icon = expanded
+        body.embeds[0].footer.icon_url = expanded
       }
     }
   }
 
+  // console.log(JSON.stringify(body, null, 2))
   return JSON.stringify(body)
 }
 
