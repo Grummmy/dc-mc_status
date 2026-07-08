@@ -81,6 +81,11 @@ title = "%server_name%"
 description = "Current Players:\n%players_list%"
 color = -1 # set to color number or -1 to use state color
 timestamp = true # whether to show query timestamp or not
+# webhoo thumbnail
+thumbnail = "" # accepts only valid url OR placeholder OR empty for no thumbnail
+# webhoo footer
+footer_text = "very cool!"
+footer_icon = "" # accepts only valid url OR placeholder OR empty for no icon
 
 
 # webhook fields, add any of your choice or remove completely
@@ -94,17 +99,6 @@ inline = true
 name = "Players"
 value = "%players_online%/%players_max%"
 inline = true
-
-
-# webhook thumbnail, find out more on available field:
-#   https://docs.discord.com/developers/resources/message#embed-object-embed-image-structure
-[webhook.thumbnail]
-url = "" # accepts only valid url OR placeholder OR empty for no thumbnail
-
-
-[webhook.footer]
-text = "very cool!"
-icon = "" # accepts only valid url OR placeholder OR empty for no icon
 
 
 # state placeholders
