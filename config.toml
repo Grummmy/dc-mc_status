@@ -1,0 +1,80 @@
+
+# dont touch if its not first start
+first_run = true
+message_id = ""
+
+
+# each settings is available as placeholder
+[settings]
+ip = "localhost"
+port = 25565
+interval = 60 # query interval in seconds
+# players_list placeholder configuration
+# its constructed in same, simple pattern:
+# <start> + <player> + <sep> + ... + <player> + <end>
+# "..." is other players followed by <sep>
+pl_start = " - `"
+pl_sep = "`\n - `"
+pl_end = "`"
+pl_none = "- *None*" # string to use if there are no players
+# PLEASE fill useragent with your server name and contact info
+# it is used for querying service, if they dont like your usage
+# or have any problems, they might want to contact you
+# recommended format: DC-MCstatus (<contacts>)
+useragent = ""
+
+
+[webhook]
+# webhook account setup, leave empty to use default ones
+username = "Minecraft Status"
+avatar = "" # accepts only valid url OR placeholder OR empty for no avatar
+# webhook contents
+title = "%server_name%"
+description = "Current Players:\n%players_list%"
+color = -1 # set to color number or -1 to use state color
+timestamp = true # whether to show query timestamp or not
+
+
+# webhook fields, add any of your choice or remove completely
+# values else than name, value and inline will be ignored
+[[webhook.fields]]
+name = "Status"
+value = "%status%"
+inline = true
+
+[[webhook.fields]]
+name = "Players"
+value = "%players_online%/%players_max%"
+inline = true
+
+
+# webhook thumbnail, find out more on available field:
+#   https://docs.discord.com/developers/resources/message#embed-object-embed-image-structure
+[webhook.thumbnail]
+url = "" # accepts only valid url OR placeholder OR empty for no thumbnail
+
+
+[webhook.footer]
+text = "very cool!"
+icon = "" # accepts only valid url OR placeholder OR empty for no icon
+
+
+# state placeholders
+# if argument is expected to be a url (for example avatar)
+#   you use a placeholder OR a valid url - not a combination.
+[online]
+status = "Online <3"
+color = 0x00ff00
+
+[offline]
+status = "Offline :("
+color = 0xff0000
+version = "x.x"
+players_max = "idk"
+players_online = "+- 0"
+players_list = "*  offline*"
+
+
+# your, custom, static placeholders
+[custom]
+server_name = "Create Server"
